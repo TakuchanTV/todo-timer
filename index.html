@@ -1,17 +1,18 @@
 <!doctype html>
-<html lang="en">
+<html lang="ja">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Todotimer</title>
+    <title>TodoTimer</title>
     <link rel="stylesheet" href="style.css" />
   </head>
 
   <body>
+    <!-- ポップアップ -->
     <div id="popup-wrapper">
       <div id="popup-inside">
-        <div id="close">x</div>
-        <div id="message"></div>
+        <div id="close">×</div>
+        <p id="popuptext"></p>
       </div>
     </div>
 
@@ -22,30 +23,24 @@
       </form>
     </div>
 
-    <div id="popup">
-      <p id="popuptext"></p>
-    </div>
-
     <ul id="ul"></ul>
-
-    <!-- <div id="memodiv"></div> -->
 
     <div id="timer-Unit">
       <div id="timer-container">
         <button class="up">▲</button>
-        <div class="timer-text" id="hours"></div>
+        <div class="timer-text" id="hours">00</div>
         <button class="down">▼</button>
       </div>
 
       <div id="timer-container">
         <button class="up">▲</button>
-        <div class="timer-text" id="minutes"></div>
+        <div class="timer-text" id="minutes">00</div>
         <button class="down">▼</button>
       </div>
 
       <div id="timer-container">
         <button class="up">▲</button>
-        <div class="timer-text" id="seconds"></div>
+        <div class="timer-text" id="seconds">00</div>
         <button class="down">▼</button>
       </div>
     </div>
@@ -55,7 +50,6 @@
       <button id="stop">stop</button>
       <button id="reset">reset</button>
     </div>
-    <!-- <a href="popup.html">ページ遷移します</a> -->
 
     <script src="timer.js"></script>
   </body>
