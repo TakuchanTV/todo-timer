@@ -86,16 +86,19 @@
   position: relative;
   top: 100px;
   display: block;
-
+  /* width: 100%; */
   text-align: center;
   justify-content: center;
+  padding: 0;
+  margin: 0;
 }
 
 #ul li {
-  /* list-style-position: inside; */
   list-style: none;
   background-color: beige;
   border: 1px solid black;
+  width: 40%;
+  margin: 0 auto;
 }
 
 #ul button {
@@ -126,4 +129,72 @@
 .dragging {
   background-color: skyblue;
   opacity: 0.5;
+}
+
+/*タイマーが0になったときに表示されるポップアップ*/
+#popup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  top: 80px;
+  right: 20px;
+  border: 1px black solid;
+  height: 200px;
+  width: 300px;
+  border-radius: 20px;
+  margin: 0 auto;
+  display: none;
+}
+
+a {
+  position: relative;
+  top: 200px;
+}
+
+/*タイマーが0になったときに表示されるポップアップ(ネットから拾った)*/
+
+#popup-wrapper {
+  display: none;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+
+#popup-inside {
+  background: white;
+
+  width: 400px;
+
+  margin: 200px auto;
+
+  padding: 30px;
+
+  border-radius: 20px;
+
+  text-align: center;
+
+  position: relative;
+}
+
+#popuptext {
+  font-size: 1.5rem;
+}
+
+#close {
+  position: absolute;
+
+  top: 10px;
+  right: 15px;
+
+  font-size: 24px;
+
+  cursor: pointer;
 }

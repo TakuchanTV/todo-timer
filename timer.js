@@ -12,6 +12,19 @@ const ul = document.getElementById("ul");
 const todos = JSON.parse(localStorage.getItem("todos")) || [];
 const saveBtn = document.getElementById("savebtn");
 
+const popuptext = document.getElementById("popuptext");
+
+//ポップアップに関するid//
+const popupWrapper = document.getElementById("popup-wrapper");
+const close = document.getElementById("close");
+
+close.addEventListener("click", () => {
+  popupWrapper.style.display = "none";
+
+  audio.pause();
+  audio.currentTime = 0;
+});
+
 let timerId;
 
 let number = 0;
@@ -161,46 +174,55 @@ startBtn.addEventListener("click", () => {
   resetBtn.disabled = false;
 
   timerId = setInterval(() => {
-    count = count - 1000;
+    count -= 1000;
+
     hh = Math.floor(count / one_Hours);
     mm = Math.floor((count % one_Hours) / one_Minutes);
     ss = Math.floor((count % one_Minutes) / one_Seconds);
 
-    if (
-      hours.textContent === "00" &&
-      minutes.textContent === "00" &&
-      seconds.textContent === "00"
-    ) {
-      const todos = JSON.parse(localStorage.getItem("todos")) || [];
-
-      console.log(todos);
-
-      if (todos.length > 0) {
-        audio.loop = true;
-        audio.play();
-        alert(todos[0]);
-        todos.shift();
-        localStorage.setItem("todos", JSON.stringify(todos));
-        // audio.pause();
-      } else {
-        audio.loop = true;
-        audio.play();
-      }
-
-      startBtn.disabled = true;
-      stopBtn.disabled = true;
-      // resetBtn.disabled = true;
-      hours.textContent = "00";
-      minutes.textContent = "00";
-      seconds.textContent = "00";
-      clearInterval(timerId);
-      count = 0;
-      return;
-    }
-
     hours.textContent = String(hh).padStart(2, "0");
     minutes.textContent = String(mm).padStart(2, "0");
     seconds.textContent = String(ss).padStart(2, "0");
+
+    if (count <= 0) {
+      clearInterval(timerId);
+
+      count = 0;
+
+      hours.textContent = "00";
+      minutes.textContent = "00";
+      seconds.textContent = "00";
+
+      const todos = JSON.parse(localStorage.getItem("todos")) || [];
+
+      if (todos.length > 0) {
+        popuptext.textContent = todos[0];
+
+        todos.shift();
+
+        localStorage.setItem("todos", JSON.stringify(todos));
+
+        ul.innerHTML = "";
+
+        todos.forEach((todo) => {
+          addText(todo);
+        });
+      } else {
+        popuptext.textContent = "時間になりました";
+      }
+
+      popupWrapper.style.display = "block";
+
+      audio.currentTime = 0;
+      audio.loop = true;
+
+      audio.play();
+
+      startBtn.disabled = true;
+      stopBtn.disabled = true;
+
+      return;
+    }
   }, 1000);
 });
 
@@ -211,15 +233,21 @@ stopBtn.addEventListener("click", () => {
 });
 
 resetBtn.addEventListener("click", () => {
-  // resetBtn.disabled = true;
   startBtn.disabled = true;
   stopBtn.disabled = true;
+
+  clearInterval(timerId);
+
+  count = 0;
+
   hours.textContent = "00";
   minutes.textContent = "00";
   seconds.textContent = "00";
-  clearInterval(timerId);
-  count = 0;
+
   audio.pause();
+  audio.currentTime = 0;
+
+  popupWrapper.style.display = "none";
 });
 
 form.addEventListener("submit", (e) => {
