@@ -12,6 +12,12 @@ const ul = document.getElementById("ul");
 const todos = JSON.parse(localStorage.getItem("todos")) || [];
 const saveBtn = document.getElementById("savebtn");
 
+const popuptext = document.getElementById("popuptext");
+
+//ポップアップに関するid//
+const popupWrapper = document.getElementById("popup-wrapper");
+const close = document.getElementById("close");
+
 let timerId;
 
 let number = 0;
@@ -178,7 +184,8 @@ startBtn.addEventListener("click", () => {
       if (todos.length > 0) {
         audio.loop = true;
         audio.play();
-        alert(todos[0]);
+        // alert(todos[0]);
+        popuptext.textContent = `${todos[0]}`;
         todos.shift();
         localStorage.setItem("todos", JSON.stringify(todos));
         // audio.pause();
