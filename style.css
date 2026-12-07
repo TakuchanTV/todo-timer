@@ -198,3 +198,21 @@ a {
 
   cursor: pointer;
 }
+
+@media (max-width: 450px) {
+  #popup-inside {
+    background: white;
+
+    width: 300px;
+
+    margin: 200px auto;
+
+    padding: 30px;
+
+    border-radius: 20px;
+
+    text-align: center;
+
+    position: relative;
+  }
+}
